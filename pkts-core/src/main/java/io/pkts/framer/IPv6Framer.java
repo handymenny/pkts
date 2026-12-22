@@ -91,9 +91,9 @@ public class IPv6Framer implements Framer<MACPacket, IPv6Packet> {
                         4 * (payload.getByte(IPv6PacketImpl.FIXED_HEADER_LENGTH + 1) + 2);
                 break;
             case IPv6Packet.EXTENSION_ESP:
-                // TODO figure out how length is even parsed...
-                // If we can't parse the header, we have to throw, because we need to parse it to
-                // find the next header.
+            // TODO figure out how length is even parsed...
+            // If we can't parse the header, we have to throw, because we need to parse it to
+            // find the next header.
             default:
                 throw new FramingException(
                         String.format("Unsupported IPv6 extension header: %d", protocolNumber),

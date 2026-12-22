@@ -2,13 +2,11 @@ import com.diffplug.spotless.LineEnding
 
 plugins {
     id("io.pkts.java-conventions")
-    id("com.diffplug.spotless") version "6.22.0"
+    id("com.diffplug.spotless") version "8.12.0"
 }
 
 dependencies {
     api(project(":pkts-buffers"))
-    testImplementation("junit:junit:4.13.1")
-    testImplementation("org.mockito:mockito-all:1.8.5")
 }
 
 description = "Core Pkts"
@@ -19,7 +17,7 @@ spotless {
     format("misc") {
         target("*.md", ".gitignore", "**/*.csv")
         trimTrailingWhitespace()
-        indentWithSpaces()
+        leadingTabsToSpaces()
         endWithNewline()
     }
 

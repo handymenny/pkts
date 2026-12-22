@@ -16,7 +16,6 @@ repositories {
 
 group = "io.pkts"
 version = "3.0.11-SNAPSHOT"
-java.sourceCompatibility = JavaVersion.VERSION_1_8
 
 java {
     withSourcesJar()
@@ -30,6 +29,7 @@ publishing {
 
 tasks.withType<JavaCompile>() {
     options.encoding = "UTF-8"
+    options.release = 17
 }
 
 tasks.withType<Javadoc>() {

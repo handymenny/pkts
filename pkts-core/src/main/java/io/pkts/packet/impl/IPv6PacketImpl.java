@@ -257,7 +257,7 @@ public final class IPv6PacketImpl extends AbstractPacket implements IPv6Packet {
                         headerExtensionLen = 4 * (this.headers.getByte(startOfHeader + 1) + 2);
                         break;
                     case IPv6Packet.EXTENSION_ESP:
-                        // TODO figure out how length is even parsed...
+                    // TODO figure out how length is even parsed...
                     default:
                         // out of headers to check
                         return null;
