@@ -2,8 +2,8 @@ subprojects {
     apply(plugin = "java-library")
     apply(plugin = "maven-publish")
 
-    group = "io.pkts"
-    version = "3.0.11-SNAPSHOT"
+    group = "it.smartphonecombo.uecapabilityparser"
+    version = "4.0.0-SNAPSHOT"
 
     repositories { mavenCentral() }
 

@@ -1,0 +1,95 @@
+/** */
+package it.smartphonecombo.uecapabilityparser.pcap.packet.gsmtap.impl;
+
+import it.smartphonecombo.uecapabilityparser.pcap.buffer.Buffer;
+import it.smartphonecombo.uecapabilityparser.pcap.packet.Packet;
+import it.smartphonecombo.uecapabilityparser.pcap.packet.TransportPacket;
+import it.smartphonecombo.uecapabilityparser.pcap.packet.gsmtap.GsmTapPacket;
+import it.smartphonecombo.uecapabilityparser.pcap.packet.impl.AbstractPacket;
+import it.smartphonecombo.uecapabilityparser.pcap.protocol.Protocol;
+import java.io.IOException;
+
+public final class GsmTapPacketImpl extends AbstractPacket implements GsmTapPacket {
+
+    private final TransportPacket parent;
+    private final Buffer headers;
+
+    public GsmTapPacketImpl(
+            final TransportPacket parent, final Buffer headers, final Buffer payload) {
+        super(Protocol.GSMTAP, parent, payload);
+        this.parent = parent;
+        this.headers = headers;
+    }
+
+    @Override
+    public long getArrivalTime() {
+        return parent.getArrivalTime();
+    }
+
+    @Override
+    public String toString() {
+        final StringBuilder sb = new StringBuilder("GSMTAP ");
+        sb.append(" Version: ")
+                .append(getVersion())
+                .append(" Type: ")
+                .append(getType())
+                .append("(")
+                .append(getTypeAsInt())
+                .append(")")
+                .append(" SubType: ")
+                .append(getSubType())
+                .append("(")
+                .append(getSubTypeAsInt())
+                .append(")")
+                .append(" Header Length: ")
+                .append(getHeaders().getReadableBytes())
+                .append(" Payload Length: ")
+                .append(getPayload().getReadableBytes());
+        return sb.toString();
+    }
+
+    @Override
+    public GsmTapPacket clone() {
+        final TransportPacket p = this.parent.clone();
+        // TODO: clone
+        return new GsmTapPacketImpl(p, this.headers.clone(), getPayload().clone());
+    }
+
+    @Override
+    public Packet getNextPacket() throws IOException {
+        return null;
+    }
+
+    @Override
+    public Buffer getHeaders() {
+        return headers;
+    }
+
+    @Override
+    public int getVersion() {
+        return headers.getUnsignedByte(0);
+    }
+
+    @Override
+    public Type getType() {
+        return Type.valueOf(getTypeAsInt());
+    }
+
+    private int getTypeAsInt() {
+        return headers.getUnsignedByte(2);
+    }
+
+    @Override
+    public SubType getSubType() {
+        return SubType.valueOf(getType(), getSubTypeAsInt());
+    }
+
+    private int getSubTypeAsInt() {
+        return headers.getUnsignedByte(12);
+    }
+
+    @Override
+    public int getArfcn() {
+        return headers.getUnsignedShort(4);
+    }
+}
