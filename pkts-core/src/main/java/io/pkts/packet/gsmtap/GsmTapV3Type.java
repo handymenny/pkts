@@ -1,9 +1,9 @@
 package io.pkts.packet.gsmtap;
 
 /**
- * GSMTAP V3 Types from <a
+ * GSMTAP V3 Types from the final <a
  * href="https://gitea.osmocom.org/peremen/gsmtapv3/src/branch/master/include/osmocom/core/gsmtapv3.h">GSMTAP
- * V3 Proposal</a>
+ * V3 header</a>. The draft header defines the same values.
  */
 public enum GsmTapV3Type {
     UNKNOWN(-1),

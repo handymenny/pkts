@@ -89,4 +89,17 @@ public final class GsmTapV3PacketImpl extends AbstractPacket implements GsmTapV3
     private int getSubTypeAsInt() {
         return headers.getUnsignedShort(6);
     }
+
+    @Override
+    public int getArfcn() {
+        int offset =
+                GsmTapV3Metadata.findTag(
+                        headers, headers.getReadableBytes(), GsmTapV3Metadata.CHANNEL_NUMBER);
+        if (offset < 0 || headers.getUnsignedShort(offset + 2) != 4) {
+            return -1;
+        }
+        // The most significant bit is the direction (uplink or downlink) for GSM and the other
+        // technologies without separate uplink and downlink channel numbers.
+        return headers.getInt(offset + 4) & 0x7fffffff;
+    }
 }
