@@ -3,13 +3,13 @@
  */
 package io.pkts.buffer;
 
-import com.google.polo.pairing.HexDump;
 
 import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.StandardCharsets;
+import java.util.HexFormat;
 
 /**
  * A buffer directly backed by a byte-array
@@ -253,7 +253,20 @@ public final class ByteBuffer extends AbstractBuffer {
      */
     @Override
     public String dumpAsHex() {
-        return HexDump.dumpHexString(buffer, lowerBoundary, upperBoundary - lowerBoundary);
+        final int bytesPerLine = 16;
+        final HexFormat hex = HexFormat.ofDelimiter(" ").withUpperCase();
+        final StringBuilder dump = new StringBuilder();
+        for (int start = lowerBoundary; start < upperBoundary; start += bytesPerLine) {
+            final int end = Math.min(start + bytesPerLine, upperBoundary);
+            final StringBuilder text = new StringBuilder();
+            for (int i = start; i < end; i++) {
+                final boolean printable = buffer[i] > ' ' && buffer[i] <= '~';
+                text.append(printable ? (char) buffer[i] : '.');
+            }
+            final String bytes = hex.formatHex(buffer, start, end);
+            dump.append(String.format("%n%08X  %-47s  %s", start - lowerBoundary, bytes, text));
+        }
+        return dump.toString();
     }
 
     /**

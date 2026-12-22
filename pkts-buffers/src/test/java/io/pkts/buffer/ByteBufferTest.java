@@ -3,11 +3,13 @@
  */
 package io.pkts.buffer;
 
+import static org.junit.Assert.assertEquals;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.not;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.fail;
 
+import java.nio.charset.StandardCharsets;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
@@ -687,4 +689,12 @@ public class ByteBufferTest extends AbstractBufferTest {
         return new ByteBuffer(array);
     }
 
+    @Test
+    public void testDumpAsHex() {
+        final Buffer buffer = Buffers.wrap("xx0123456789abcdef~\n\u00ff".getBytes(StandardCharsets.ISO_8859_1));
+        final String expected = String.format(
+                "%n00000000  30 31 32 33 34 35 36 37 38 39 61 62 63 64 65 66  0123456789abcdef"
+                        + "%n00000010  7E 0A FF" + " ".repeat(41) + "~..");
+        assertEquals(expected, buffer.slice(2, buffer.capacity()).dumpAsHex());
+    }
 }
