@@ -19,4 +19,9 @@ subprojects {
     }
 
     tasks.withType<Javadoc>().configureEach { options.encoding = "UTF-8" }
+
+    // The license requires its text to be included in every copy
+    tasks.withType<Jar>().configureEach {
+        from(rootProject.file("LICENSE")) { into("META-INF") }
+    }
 }
