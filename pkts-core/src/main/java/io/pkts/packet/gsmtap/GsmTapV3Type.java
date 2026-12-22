@@ -1,9 +1,12 @@
 package io.pkts.packet.gsmtap;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
- * GSMTAP V3 Types from <a
+ * GSMTAP V3 Types from the final <a
  * href="https://gitea.osmocom.org/peremen/gsmtapv3/src/branch/master/include/osmocom/core/gsmtapv3.h">GSMTAP
- * V3 Proposal</a>
+ * V3 header</a>. The draft header defines the same values.
  */
 public enum GsmTapV3Type {
     UNKNOWN(-1),
@@ -49,18 +52,19 @@ public enum GsmTapV3Type {
     NAS_5GS(0x0504); /* 5GS Non-Access Stratum, as per 3GPP TS 24.501 */
 
     private final int index;
-    private static final GsmTapV3Type[] values = values();
+    private static final Map<Integer, GsmTapV3Type> BY_INDEX = new HashMap<>();
+
+    static {
+        for (GsmTapV3Type type : values()) {
+            BY_INDEX.put(type.index, type);
+        }
+    }
 
     GsmTapV3Type(int index) {
         this.index = index;
     }
 
     public static GsmTapV3Type valueOf(int x) {
-        for (GsmTapV3Type type : values) {
-            if (type.index == x) {
-                return type;
-            }
-        }
-        return UNKNOWN;
+        return BY_INDEX.getOrDefault(x, UNKNOWN);
     }
 }
