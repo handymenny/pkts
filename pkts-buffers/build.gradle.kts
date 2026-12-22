@@ -3,7 +3,7 @@
  */
 
 plugins {
-    id("io.pkts.java-conventions")
+    `java-library`
 }
 
 dependencies {

@@ -1,7 +1,7 @@
 import com.diffplug.spotless.LineEnding
 
 plugins {
-    id("io.pkts.java-conventions")
+    `java-library`
     id("com.diffplug.spotless") version "8.12.0"
 }
 
@@ -10,8 +10,6 @@ dependencies {
 }
 
 description = "Core Pkts"
-
-repositories { mavenCentral() }
 
 spotless {
     format("misc") {
