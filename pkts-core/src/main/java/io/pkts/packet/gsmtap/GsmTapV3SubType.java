@@ -1,5 +1,9 @@
 package io.pkts.packet.gsmtap;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.ToIntFunction;
+
 /**
  * GSMTAP V3 Sub Types from the final <a
  * href="https://gitea.osmocom.org/peremen/gsmtapv3/src/branch/master/include/osmocom/core/gsmtapv3.h">GSMTAP
@@ -41,6 +45,14 @@ public class GsmTapV3SubType {
         }
     }
 
+    private static <E> Map<Integer, E> byIndex(E[] values, ToIntFunction<E> index) {
+        Map<Integer, E> map = new HashMap<>();
+        for (E value : values) {
+            map.put(index.applyAsInt(value), value);
+        }
+        return map;
+    }
+
     public enum UnknownSubType implements IGsmTapV3SubType {
         UNKNOWN
     }
@@ -57,19 +69,15 @@ public class GsmTapV3SubType {
         TPDU_SW(0x0008); /* TPDU response trailer */
 
         private final int index;
-        private static final SimSubType[] values = values();
+        private static final Map<Integer, SimSubType> BY_INDEX =
+                byIndex(values(), type -> type.index);
 
         SimSubType(int index) {
             this.index = index;
         }
 
         public static SimSubType valueOf(int x) {
-            for (SimSubType type : values) {
-                if (type.index == x) {
-                    return type;
-                }
-            }
-            return UNKNOWN;
+            return BY_INDEX.getOrDefault(x, UNKNOWN);
         }
     }
 
@@ -83,19 +91,15 @@ public class GsmTapV3SubType {
         INTEL(0x0006);
 
         private final int index;
-        private static final BasebandDiagSubtype[] values = values();
+        private static final Map<Integer, BasebandDiagSubtype> BY_INDEX =
+                byIndex(values(), type -> type.index);
 
         BasebandDiagSubtype(int index) {
             this.index = index;
         }
 
         public static BasebandDiagSubtype valueOf(int x) {
-            for (BasebandDiagSubtype type : values) {
-                if (type.index == x) {
-                    return type;
-                }
-            }
-            return UNKNOWN;
+            return BY_INDEX.getOrDefault(x, UNKNOWN);
         }
     }
 
@@ -116,19 +120,15 @@ public class GsmTapV3SubType {
         DMO_TCH(0x000d);
 
         private final int index;
-        private static final TetraSubType[] values = values();
+        private static final Map<Integer, TetraSubType> BY_INDEX =
+                byIndex(values(), type -> type.index);
 
         TetraSubType(int index) {
             this.index = index;
         }
 
         public static TetraSubType valueOf(int x) {
-            for (TetraSubType type : values) {
-                if (type.index == x) {
-                    return type;
-                }
-            }
-            return UNKNOWN;
+            return BY_INDEX.getOrDefault(x, UNKNOWN);
         }
     }
 
@@ -156,19 +156,15 @@ public class GsmTapV3SubType {
         TCH9_FACCH(0x0302);
 
         private final int index;
-        private static final Gmr1SubType[] values = values();
+        private static final Map<Integer, Gmr1SubType> BY_INDEX =
+                byIndex(values(), type -> type.index);
 
         Gmr1SubType(int index) {
             this.index = index;
         }
 
         public static Gmr1SubType valueOf(int x) {
-            for (Gmr1SubType type : values) {
-                if (type.index == x) {
-                    return type;
-                }
-            }
-            return UNKNOWN;
+            return BY_INDEX.getOrDefault(x, UNKNOWN);
         }
     }
 
@@ -181,19 +177,15 @@ public class GsmTapV3SubType {
         TRAU8(0x0005); /* 8k TRAU frames; sub-slot 0-7 */
 
         private final int index;
-        private static final E1T1SubType[] values = values();
+        private static final Map<Integer, E1T1SubType> BY_INDEX =
+                byIndex(values(), type -> type.index);
 
         E1T1SubType(int index) {
             this.index = index;
         }
 
         public static E1T1SubType valueOf(int x) {
-            for (E1T1SubType type : values) {
-                if (type.index == x) {
-                    return type;
-                }
-            }
-            return UNKNOWN;
+            return BY_INDEX.getOrDefault(x, UNKNOWN);
         }
     }
 
@@ -207,19 +199,15 @@ public class GsmTapV3SubType {
         PHY_ATTRIBUTES(0x0006); /* WiMAX PHY Attributes burst */
 
         private final int index;
-        private static final WmxBurstSubType[] values = values();
+        private static final Map<Integer, WmxBurstSubType> BY_INDEX =
+                byIndex(values(), type -> type.index);
 
         WmxBurstSubType(int index) {
             this.index = index;
         }
 
         public static WmxBurstSubType valueOf(int x) {
-            for (WmxBurstSubType type : values) {
-                if (type.index == x) {
-                    return type;
-                }
-            }
-            return UNKNOWN;
+            return BY_INDEX.getOrDefault(x, UNKNOWN);
         }
     }
 
@@ -259,19 +247,15 @@ public class GsmTapV3SubType {
         GPRS_MCS9(0x0309);
 
         private final int index;
-        private static final UMSubtype[] values = values();
+        private static final Map<Integer, UMSubtype> BY_INDEX =
+                byIndex(values(), type -> type.index);
 
         UMSubtype(int index) {
             this.index = index;
         }
 
         public static UMSubtype valueOf(int x) {
-            for (UMSubtype type : values) {
-                if (type.index == x) {
-                    return type;
-                }
-            }
-            return UNKNOWN;
+            return BY_INDEX.getOrDefault(x, UNKNOWN);
         }
     }
 
@@ -288,19 +272,15 @@ public class GsmTapV3SubType {
         NONE(0x0009);
 
         private final int index;
-        private static final UmBurstSubType[] values = values();
+        private static final Map<Integer, UmBurstSubType> BY_INDEX =
+                byIndex(values(), type -> type.index);
 
         UmBurstSubType(int index) {
             this.index = index;
         }
 
         public static UmBurstSubType valueOf(int x) {
-            for (UmBurstSubType type : values) {
-                if (type.index == x) {
-                    return type;
-                }
-            }
-            return UNKNOWN;
+            return BY_INDEX.getOrDefault(x, UNKNOWN);
         }
     }
 
@@ -371,19 +351,15 @@ public class GsmTapV3SubType {
         TARGET_RNC_TO_SOURCE_RNC_CONTAINER(0x0133);
 
         private final int index;
-        private static final UmtsRRCSubType[] values = values();
+        private static final Map<Integer, UmtsRRCSubType> BY_INDEX =
+                byIndex(values(), type -> type.index);
 
         UmtsRRCSubType(int index) {
             this.index = index;
         }
 
         public static UmtsRRCSubType valueOf(int x) {
-            for (UmtsRRCSubType type : values) {
-                if (type.index == x) {
-                    return type;
-                }
-            }
-            return UNKNOWN;
+            return BY_INDEX.getOrDefault(x, UNKNOWN);
         }
     }
 
@@ -414,19 +390,15 @@ public class GsmTapV3SubType {
         UL_DCCH_NB(0x0209);
 
         private final int index;
-        private static final LteRRCSubType[] values = values();
+        private static final Map<Integer, LteRRCSubType> BY_INDEX =
+                byIndex(values(), type -> type.index);
 
         LteRRCSubType(int index) {
             this.index = index;
         }
 
         public static LteRRCSubType valueOf(int x) {
-            for (LteRRCSubType type : values) {
-                if (type.index == x) {
-                    return type;
-                }
-            }
-            return UNKNOWN;
+            return BY_INDEX.getOrDefault(x, UNKNOWN);
         }
     }
 
@@ -477,19 +449,15 @@ public class GsmTapV3SubType {
         SIB17BIS_R18(0x0220);
 
         private final int index;
-        private static final NrRRCSubType[] values = values();
+        private static final Map<Integer, NrRRCSubType> BY_INDEX =
+                byIndex(values(), type -> type.index);
 
         NrRRCSubType(int index) {
             this.index = index;
         }
 
         public static NrRRCSubType valueOf(int x) {
-            for (NrRRCSubType type : values) {
-                if (type.index == x) {
-                    return type;
-                }
-            }
-            return UNKNOWN;
+            return BY_INDEX.getOrDefault(x, UNKNOWN);
         }
     }
 
@@ -499,19 +467,15 @@ public class GsmTapV3SubType {
         SEC_HEADER(0x0001);
 
         private final int index;
-        private static final NASSubType[] values = values();
+        private static final Map<Integer, NASSubType> BY_INDEX =
+                byIndex(values(), type -> type.index);
 
         NASSubType(int index) {
             this.index = index;
         }
 
         public static NASSubType valueOf(int x) {
-            for (NASSubType type : values) {
-                if (type.index == x) {
-                    return type;
-                }
-            }
-            return UNKNOWN;
+            return BY_INDEX.getOrDefault(x, UNKNOWN);
         }
     }
 }

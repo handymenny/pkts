@@ -53,7 +53,6 @@ public final class GsmTapV3PacketImpl extends AbstractPacket implements GsmTapV3
     @Override
     public GsmTapV3Packet clone() {
         final TransportPacket p = this.parent.clone();
-        // TODO: clone
         return new GsmTapV3PacketImpl(p, this.headers.clone(), getPayload().clone());
     }
 
